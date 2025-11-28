@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Dork Engine</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <p class="eyebrow">OSINT utility</p>
+        <h1>Google Dork Engine</h1>
+        <p class="lede">Compose advanced Google queries in seconds, combine multiple dork operators, and launch searches for exactly the documents, leaks, or open indexes you need.</p>
+      </div>
+      <div class="header-actions">
+        <button id="resetForm" class="ghost-btn">Reset</button>
+        <button id="exportHistory" class="ghost-btn">Export History</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="card-header">
+          <h2>Query Builder</h2>
+          <p>Fill in any combination of filters to craft your dork.</p>
+        </div>
+        <form id="builderForm">
+          <div class="form-grid">
+            <label>
+              <span>Keywords</span>
+              <input type="text" name="keywords" placeholder="e.g. confidential report 2024">
+            </label>
+            <label>
+              <span>Site / Domain</span>
+              <input type="text" name="site" placeholder="example.com or *.gov">
+            </label>
+            <label>
+              <span>File type</span>
+              <select name="filetype">
+                <option value="">Any</option>
+                <option value="pdf">PDF</option>
+                <option value="docx">DOCX</option>
+                <option value="xls">XLS</option>
+                <option value="ppt">PPT</option>
+                <option value="txt">TXT</option>
+                <option value="csv">CSV</option>
+                <option value="sql">SQL</option>
+                <option value="json">JSON</option>
+                <option value="zip">ZIP</option>
+              </select>
+            </label>
+            <label>
+              <span>In title</span>
+              <input type="text" name="intitle" placeholder="admin panel">
+            </label>
+            <label>
+              <span>In URL</span>
+              <input type="text" name="inurl" placeholder="login.php">
+            </label>
+            <label>
+              <span>In text</span>
+              <input type="text" name="intext" placeholder="password">
+            </label>
+            <label>
+              <span>Exclude words</span>
+              <input type="text" name="exclude" placeholder="-sample -test">
+            </label>
+            <label>
+              <span>Cache</span>
+              <input type="text" name="cache" placeholder="Optional URL for cache:">
+            </label>
+            <label>
+              <span>Search Intent</span>
+              <select name="intent" id="intentSelect">
+                <option value="">Custom</option>
+                <option value="indexes">Open directories</option>
+                <option value="docs">Public documents</option>
+                <option value="credentials">Credentials & logins</option>
+                <option value="cameras">Webcams & IoT</option>
+                <option value="backups">Database dumps</option>
+                <option value="code">Source code</option>
+              </select>
+            </label>
+            <label>
+              <span>Time filter</span>
+              <select name="time">
+                <option value="">Any time</option>
+                <option value="qdr:h">Past hour</option>
+                <option value="qdr:d">Past day</option>
+                <option value="qdr:w">Past week</option>
+                <option value="qdr:m">Past month</option>
+                <option value="qdr:y">Past year</option>
+              </select>
+            </label>
+            <label>
+              <span>Region</span>
+              <select name="region">
+                <option value="">Global</option>
+                <option value="countryUS">United States</option>
+                <option value="countryIN">India</option>
+                <option value="countryGB">United Kingdom</option>
+                <option value="countryCA">Canada</option>
+                <option value="countryAU">Australia</option>
+                <option value="countryDE">Germany</option>
+              </select>
+            </label>
+            <label>
+              <span>Autocomplete helper</span>
+              <select name="autocomplete">
+                <option value="">None</option>
+                <option value='"index of"'>&quot;index of&quot;</option>
+                <option value='"inurl:admin"'>&quot;inurl:admin&quot;</option>
+                <option value='"confidential"'>&quot;confidential&quot;</option>
+                <option value='"site:drive.google.com"'>&quot;site:drive.google.com&quot;</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="copyQuery">Copy Query</button>
+            <button type="button" id="openGoogle" class="primary">Open in Google</button>
+          </div>
+        </form>
+
+        <div class="query-preview">
+          <div>
+            <p class="eyebrow">Generated Query</p>
+            <p id="queryOutput">Your dork will appear here...</p>
+          </div>
+          <div class="chips" id="chipTray"></div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section class="card">
+          <div class="card-header">
+            <h2>Pre-built Dorks</h2>
+            <p>Tap to load, then tweak variables from the builder.</p>
+          </div>
+          <div class="dork-list" id="presetList"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>History</h2>
+            <p>The last 10 queries are stored locally.</p>
+          </div>
+          <ul class="history" id="historyList"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>Tip: combine `site:*` + `filetype:*` + `intitle:*` to pinpoint exactly what you’re after. Please respect local laws and terms of service.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
